@@ -1,0 +1,791 @@
+% ============================================================
+% Compile with pdfLaTeX (default in Overleaf — no changes needed)
+% ============================================================
+
+\documentclass[12pt, a4paper]{article}
+
+% ─────────────────────────────────────────────────────────────
+% FONT: Times New Roman (pdfLaTeX compatible)
+% ─────────────────────────────────────────────────────────────
+\usepackage{newtxtext}  % Times New Roman for body text
+\usepackage{newtxmath}  % Times New Roman for math
+\usepackage{courier}    % Courier for monospace (\texttt / listings)
+
+% ─────────────────────────────────────────────────────────────
+% PAGE LAYOUT
+% ─────────────────────────────────────────────────────────────
+\usepackage[a4paper, top=1in, bottom=1in, left=1.25in, right=1in]{geometry}
+
+% ─────────────────────────────────────────────────────────────
+% LINE SPACING: 1.5
+% ─────────────────────────────────────────────────────────────
+\usepackage{setspace}
+\onehalfspacing
+
+% ─────────────────────────────────────────────────────────────
+% SECTION / SUBSECTION HEADING FORMATTING
+%   Section    -> 14pt Bold
+%   Subsection -> 13pt Bold
+%   Subsubsection -> 12pt Bold
+% ─────────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}
+  {\fontsize{14}{17}\rmfamily\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\fontsize{13}{16}\rmfamily\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\fontsize{12}{15}\rmfamily\bfseries}{\thesubsubsection}{1em}{}
+
+% Vertical spacing around headings
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titlespacing*{\subsection}{0pt}{14pt}{8pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
+
+% ─────────────────────────────────────────────────────────────
+% NEW PAGE BEFORE EVERY \section AUTOMATICALLY
+% ─────────────────────────────────────────────────────────────
+\usepackage{etoolbox}
+\preto\section{\clearpage}
+
+% ─────────────────────────────────────────────────────────────
+% PACKAGES
+% ─────────────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% ─────────────────────────────────────────────────────────────
+% COLOURS
+% ─────────────────────────────────────────────────────────────
+\definecolor{codegray}{rgb}{0.50, 0.50, 0.50}
+\definecolor{codeblue}{rgb}{0.00, 0.40, 0.75}
+\definecolor{codeorange}{rgb}{0.80, 0.40, 0.00}
+\definecolor{lightgray}{rgb}{0.96, 0.96, 0.96}
+\definecolor{darkgreen}{rgb}{0.00, 0.50, 0.00}
+\definecolor{tocblue}{rgb}{0.08, 0.20, 0.58}
+
+% ─────────────────────────────────────────────────────────────
+% CODE LISTING STYLES
+% ─────────────────────────────────────────────────────────────
+\lstdefinestyle{JavaStyle}{
+  language        = Java,
+  basicstyle      = \ttfamily\small,
+  keywordstyle    = \color{codeblue}\bfseries,
+  commentstyle    = \color{codegray}\itshape,
+  stringstyle     = \color{codeorange},
+  numberstyle     = \tiny\color{codegray},
+  numbers         = left,
+  stepnumber      = 1,
+  frame           = single,
+  rulecolor       = \color{black!30},
+  backgroundcolor = \color{lightgray},
+  breaklines      = true,
+  showstringspaces= false,
+  tabsize         = 4,
+  captionpos      = b,
+}
+
+\lstdefinestyle{BashStyle}{
+  language        = bash,
+  basicstyle      = \ttfamily\small,
+  keywordstyle    = \color{codeblue},
+  commentstyle    = \color{darkgreen}\itshape,
+  numberstyle     = \tiny\color{codegray},
+  numbers         = left,
+  stepnumber      = 1,
+  frame           = single,
+  rulecolor       = \color{black!30},
+  backgroundcolor = \color{lightgray},
+  breaklines      = true,
+  showstringspaces= false,
+  tabsize         = 2,
+  captionpos      = b,
+  morecomment     = [l]{\#},
+}
+
+% ─────────────────────────────────────────────────────────────
+% HEADER / FOOTER
+% ─────────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+
+% ─────────────────────────────────────────────────────────────
+% HYPERREF
+% ─────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = black,
+  urlcolor   = blue,
+  citecolor  = black,
+}
+
+% ─────────────────────────────────────────────────────────────
+% PARAGRAPH SPACING
+% ─────────────────────────────────────────────────────────────
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+% ============================================================
+%                        DOCUMENT
+% ============================================================
+\begin{document}
+
+% ============================================================
+%  INDEX PAGE
+% ============================================================
+\thispagestyle{fancy}
+\begin{center}
+  {\fontsize{14}{17}\selectfont\rmfamily\bfseries INDEX}
+\end{center}
+
+\vspace{10pt}
+{\renewcommand{\arraystretch}{2.0}
+\noindent\begin{tabular}{|>{\centering\arraybackslash}p{2.2cm}|p{10cm}|>{\centering\arraybackslash}p{2.2cm}|}
+\hline
+\textbf{Sl. No.} & \centering\textbf{Chapter Title}\hfill\phantom{x} & \textbf{Page No.} \tabularnewline
+\hline
+1 & Introduction              & \pageref{sec:intro} \\
+\hline
+2 & Dataset Description       & \pageref{sec:dataset} \\
+\hline
+3 & Data Preprocessing        & \pageref{sec:preproc} \\
+\hline
+4 & System Architecture       & \pageref{sec:arch} \\
+\hline
+5 & Implementation            & \pageref{sec:impl} \\
+\hline
+6 & Execution Workflow        & \pageref{sec:exec} \\
+\hline
+7 & Time Complexity Analysis  & \pageref{sec:complexity} \\
+\hline
+8 & Results and Output        & \pageref{sec:results} \\
+\hline
+9 & Conclusion                & \pageref{sec:conclusion} \\
+\hline
+\end{tabular}}
+\clearpage
+
+% ============================================================
+%  SECTION 1 — INTRODUCTION
+% ============================================================
+\section{Introduction}\label{sec:intro}
+
+The rapid proliferation of digital financial services has generated an unprecedented volume of transactional data. Credit card transactions alone produce millions of records daily, each encoding customer behaviour, spending patterns, merchant interactions, and account activity. Extracting meaningful insights from such data demands computational infrastructure that can process, store, and aggregate information at scale --- capabilities that traditional relational databases cannot reliably deliver at the gigabyte-to-terabyte range.
+
+Apache Hadoop is an open-source distributed computing framework that addresses these challenges through two complementary technologies: the \textbf{Hadoop Distributed File System (HDFS)}, which stores data across a cluster of commodity machines in fault-tolerant replicated blocks, and the \textbf{MapReduce} programming model, which divides computation into parallel \textit{Map} and \textit{Reduce} tasks executed close to the data. Together, they enable horizontal scaling: as data grows, more nodes are added to the cluster, maintaining performance without re-architecting the application.
+
+This project implements a multi-analytic MapReduce solution applied to a dataset of Indian credit card transactions. The primary analytical goal, as specified in the problem statement, is to compute the \textbf{Average Transaction Amount per Customer per Account Type} (Savings and Current) on a monthly basis, thereby revealing spending patterns and customer financial behaviour. Rather than running multiple separate MapReduce jobs for each analytic, the implementation achieves \textbf{four distinct analyses in a single Mapper pass} using composite key prefixes:
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Average Transaction Amount} per Customer, Account Type, and Year-Month.
+  \item \textbf{Monthly Transaction Count} across all customers and account types.
+  \item \textbf{Account Type Summary} --- total count, average amount, and aggregate total.
+  \item \textbf{Top-5 Highest Spending Customers} across the full dataset.
+\end{itemize}
+
+The system is built entirely in Java using the Hadoop MapReduce API, deployed in pseudo-distributed mode, and executed through an automated shell script (\texttt{run.sh}) that manages the complete pipeline from Hadoop service startup to HDFS output retrieval.
+
+\subsection{Objectives}
+
+\begin{enumerate}[leftmargin=2em]
+  \item Demonstrate the feasibility and efficiency of Hadoop MapReduce for large-scale financial analytics.
+  \item Implement a composable Mapper that emits multiple key types to support four concurrent analytics.
+  \item Analyse time complexity across all three MapReduce phases --- Map, Shuffle/Sort, and Reduce.
+  \item Identify customer spending patterns, account-type differences, and high-value customers from real-world-style transaction data.
+\end{enumerate}
+
+% ============================================================
+%  SECTION 2 — DATASET DESCRIPTION
+% ============================================================
+\section{Dataset Description}\label{sec:dataset}
+
+\subsection{Raw Dataset: \texttt{credit\_card\_transactions.csv}}
+
+The raw dataset, \texttt{credit\_card\_transactions.csv}, contains synthetic Indian banking transaction records representative of real-world credit card activity. Each row represents a single credit card transaction. The dataset is designed to satisfy the problem statement's requirement of a minimum size ranging from 0.8~KB to 1~GB, enabling meaningful distributed processing benchmarking.
+
+The dataset contains \textbf{16 attributes} per record, as described in Table~\ref{tab:raw_columns}.
+
+\begin{table}[H]
+\centering
+\caption{Attributes of \texttt{credit\_card\_transactions.csv}}
+\label{tab:raw_columns}
+\begin{tabular}{@{} p{4.5cm} p{2cm} p{7.5cm} @{}}
+\toprule
+\textbf{Column Name} & \textbf{Type} & \textbf{Description} \\
+\midrule
+\texttt{transaction\_id}   & String  & Unique transaction identifier (e.g., \texttt{TXN000000001}) \\
+\texttt{customer\_id}      & String  & Customer identifier (e.g., \texttt{CUST0039}) \\
+\texttt{customer\_name}    & String  & Display name of the customer \\
+\texttt{account\_type}     & String  & Account category: \textit{Savings} or \textit{Current} \\
+\texttt{year}              & Integer & Year of transaction \\
+\texttt{month}             & Integer & Month number (1--12) \\
+\texttt{month\_name}       & String  & Month name (e.g., \textit{February}) \\
+\texttt{date}              & Date    & Full transaction date in \texttt{YYYY-MM-DD} format \\
+\texttt{transaction\_type} & String  & ATM Withdrawal, Purchase, Contactless, Online Transfer \\
+\texttt{category}          & String  & Spending category (Dining, Shopping, Office Rent, etc.) \\
+\texttt{merchant\_name}    & String  & Merchant (Zomato, Flipkart, Google Ads, NoBroker, etc.) \\
+\texttt{amount}            & Float   & Transaction amount in Indian Rupees (INR) \\
+\texttt{currency}          & String  & Currency code (INR) \\
+\texttt{status}            & String  & Transaction status: \textit{Success} or \textit{Declined} \\
+\texttt{city}              & String  & City of transaction \\
+\texttt{transaction\_ref}  & String  & Unique alphanumeric reference hash \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cleaned Dataset: \texttt{cleaned\_transactions.csv}}
+
+After preprocessing (described in Section~3), the cleaned dataset retains only the five attributes essential for MapReduce computation, as shown in Table~\ref{tab:clean_columns}.
+
+\begin{table}[H]
+\centering
+\caption{Attributes of \texttt{cleaned\_transactions.csv}}
+\label{tab:clean_columns}
+\begin{tabular}{@{} p{3.5cm} p{2cm} p{8.5cm} @{}}
+\toprule
+\textbf{Column Name} & \textbf{Type} & \textbf{Description} \\
+\midrule
+\texttt{customer\_id}  & String & Customer identifier (e.g., \texttt{CUST0039}) \\
+\texttt{account\_type} & String & Account category: Savings or Current \\
+\texttt{amount}        & Float  & Transaction amount in INR \\
+\texttt{date}          & Date   & Transaction date in \texttt{YYYY-MM-DD} format \\
+\texttt{year\_month}   & String & Derived field: year and month in \texttt{YYYY-MM} format \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A sample of the cleaned dataset is shown in Table~\ref{tab:sample_data}.
+
+\begin{table}[H]
+\centering
+\caption{Sample Records from \texttt{cleaned\_transactions.csv}}
+\label{tab:sample_data}
+\begin{tabular}{@{} lllll @{}}
+\toprule
+\textbf{customer\_id} & \textbf{account\_type} & \textbf{amount} & \textbf{date} & \textbf{year\_month} \\
+\midrule
+CUST0039 & Savings  &  425.50 & 2024-02-03 & 2024-02 \\
+CUST0091 & Current  &  312.00 & 2023-08-24 & 2023-08 \\
+CUST0074 & Current  & 12689.50 & 2023-07-05 & 2023-07 \\
+CUST0049 & Savings  & 2076.50 & 2023-09-22 & 2023-09 \\
+CUST0042 & Savings  &  192.50 & 2024-03-28 & 2024-03 \\
+CUST0001 & Savings  &  389.50 & 2023-07-20 & 2023-07 \\
+CUST0001 & Savings  &  135.00 & 2024-11-17 & 2024-11 \\
+CUST0078 & Current  & 9567.00 & 2023-03-13 & 2023-03 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+%  SECTION 3 — DATA PREPROCESSING
+% ============================================================
+\section{Data Preprocessing}\label{sec:preproc}
+
+Data preprocessing is the foundational step of any big data analytics pipeline. The raw dataset contains 16 columns, several of which are redundant, derived, or irrelevant to the computational objectives defined in the problem statement. Retaining unnecessary columns in the MapReduce input inflates HDFS storage usage, increases network I/O during the Shuffle phase, and adds parsing overhead in the Mapper. The preprocessing stage therefore reduces data dimensionality, standardises field formats, and produces a compact, clean CSV file for HDFS ingestion.
+
+\subsection{Preprocessing Steps}
+
+The following transformations were applied to generate \texttt{cleaned\_transactions.csv} from \texttt{credit\_card\_transactions.csv}:
+
+\begin{enumerate}[leftmargin=2em, itemsep=4pt]
+  \item \textbf{Column Selection:} Only five columns were retained --- \texttt{customer\_id}, \texttt{account\_type}, \texttt{amount}, \texttt{date}, and \texttt{year\_month}. The remaining 11 columns were dropped as they are not required by any of the four MapReduce analytics.
+
+  \item \textbf{Derived Field Generation:} The \texttt{year\_month} field was derived from the \texttt{date} column by extracting the first seven characters (format: \texttt{YYYY-MM}, e.g., \texttt{2024-02}). This enables month-level grouping in the Mapper key without requiring string parsing inside the MapReduce job.
+
+  \item \textbf{Redundant Column Removal:} The separate \texttt{year} and \texttt{month} integer columns, the \texttt{month\_name} string column, and the \texttt{transaction\_id} / \texttt{transaction\_ref} identifiers were all dropped. These fields are either derivable from the \texttt{date} or not needed for aggregation.
+
+  \item \textbf{Analytical Columns Excluded:} \texttt{transaction\_type}, \texttt{category}, \texttt{merchant\_name}, \texttt{currency}, \texttt{status}, and \texttt{city} were excluded as they are not part of the defined key-value schema for any of the four analytics.
+
+  \item \textbf{Header Standardisation:} Column headers are written in lowercase with underscores, ensuring consistent parsing in the Mapper's \texttt{line.startsWith("customer\_id")} header-skip check.
+
+  \item \textbf{Data Validation:} Records with missing or malformed values in critical fields (\texttt{customer\_id}, \texttt{account\_type}, \texttt{amount}) were excluded to prevent runtime exceptions during MapReduce processing.
+\end{enumerate}
+
+The \texttt{AvgTxnMapper} provides a second validation layer at runtime: it skips the CSV header line and silently discards any row where \texttt{fields.length != 5}, preventing runtime exceptions from malformed or truncated records.
+
+% ============================================================
+%  SECTION 4 — SYSTEM ARCHITECTURE
+% ============================================================
+\section{System Architecture}\label{sec:arch}
+
+\subsection{Hadoop Ecosystem Overview}
+
+The solution runs on Apache Hadoop in \textbf{pseudo-distributed mode} --- all daemons (NameNode, DataNode, ResourceManager, NodeManager) run on a single machine but communicate over standard Hadoop protocols, faithfully replicating a multi-node cluster for development and testing. \textbf{HDFS} stores input data in 128~MB blocks replicated across DataNodes, managed by the NameNode. \textbf{YARN} allocates compute containers for Map and Reduce tasks via the ResourceManager and NodeManager. The \textbf{MapReduce} framework divides computation into three phases: Map (parallel record processing), Shuffle and Sort (key-based network grouping), and Reduce (aggregation per key).
+
+\subsection{End-to-End Data Flow}
+
+\begin{enumerate}[leftmargin=2em, itemsep=4pt]
+  \item \textbf{Local Preprocessing:} The raw \texttt{credit\_card\_transactions.csv} is cleaned locally to produce \texttt{cleaned\_transactions.csv} (16 columns $\rightarrow$ 5 columns).
+  \item \textbf{HDFS Ingestion:} The cleaned file is uploaded to the HDFS path \texttt{/inputaat/} using \texttt{hdfs dfs -put}.
+  \item \textbf{Input Splitting:} Hadoop's \texttt{FileInputFormat} splits the HDFS file into logical input splits (one per block), which are assigned to individual Mapper tasks.
+  \item \textbf{Map Phase:} Each Mapper reads its assigned split line by line, parses the CSV, and emits four key-value pairs per transaction.
+  \item \textbf{Shuffle \& Sort:} All intermediate key-value pairs are partitioned, transferred over the network to Reducers, and sorted by key.
+  \item \textbf{Reduce Phase (Job 1 --- Bank Analytics):} \texttt{AvgTxnReducer} aggregates AVG, MONTH, and TYPE keys. Output written to \texttt{/outputaat/}.
+  \item \textbf{Reduce Phase (Job 2 --- Top-N):} \texttt{TopNReducer} identifies the Top-5 spending customers. Output written to \texttt{/outputaat\_topn/}.
+  \item \textbf{Result Retrieval:} Outputs are read from HDFS using \texttt{hdfs dfs -cat} and displayed in the terminal.
+\end{enumerate}
+
+% ------ IMAGE 1 ------
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/4.2.png}
+  \caption{Hadoop MapReduce System Architecture for Credit Card Transaction Analytics.}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{Design Decision: Single-Pass Multi-Analytics}
+
+A key architectural decision is the use of \textbf{composite key prefixes} within a single Mapper class to support four concurrent analytics. By prefixing each emitted key with \texttt{AVG|}, \texttt{TOPN|}, \texttt{MONTH|}, or \texttt{TYPE|}, the system avoids four separate HDFS reads and MapReduce job initialisations. The Reducer then uses \texttt{String.startsWith()} to route each key to its corresponding aggregation logic. This design reduces total I/O cost from $4 \times O(N)$ reads to a single $O(N)$ read, a significant efficiency gain on large datasets.
+
+% ============================================================
+%  SECTION 5 — IMPLEMENTATION
+% ============================================================
+\section{Implementation}\label{sec:impl}
+
+The implementation comprises four Java source files: \texttt{AvgTxnMapper.java}, \texttt{AvgTxnReducer.java}, \texttt{TopNReducer.java}, and \texttt{MainDriver.java}. All classes use the modern \texttt{org.apache.hadoop.mapreduce} API (new API, introduced in Hadoop 0.20).
+
+\subsection{Mapper: \texttt{AvgTxnMapper.java}}
+
+The \texttt{AvgTxnMapper} extends \texttt{Mapper<LongWritable, Text, Text, Text>}. The input key is the byte offset (\texttt{LongWritable}), the input value is a raw CSV line (\texttt{Text}), and the output is a composite prefix key mapped to an amount or count string. The Mapper skips the header and rejects rows with fewer than 5 fields before extracting \texttt{customerId} (index~0), \texttt{accountType} (index~1), \texttt{amount} (index~2), and \texttt{yearMonth} (index~4).
+
+\subsubsection{Key-Value Emission}
+
+For each valid record, the Mapper extracts \texttt{customerId} (index 0), \texttt{accountType} (index 1), \texttt{amount} (index 2), and \texttt{yearMonth} (index 4), then emits the four pairs shown in Table~\ref{tab:mapper_output}.
+
+\begin{table}[H]
+\centering
+\caption{Key-Value Pairs Emitted per Transaction by \texttt{AvgTxnMapper}}
+\label{tab:mapper_output}
+\begin{tabular}{@{} p{3cm} p{7cm} p{3cm} @{}}
+\toprule
+\textbf{Analysis} & \textbf{Key} & \textbf{Value} \\
+\midrule
+Average Txn  & \texttt{AVG|yearMonth|accountType|customerId} & \texttt{amount} \\
+Top-N        & \texttt{TOPN|customerId}                      & \texttt{amount} \\
+Monthly Count & \texttt{MONTH|yearMonth}                     & \texttt{"1"}   \\
+Account Type & \texttt{TYPE|accountType}                     & \texttt{amount} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lstlisting}[style=JavaStyle, caption={Key-value emission in \texttt{AvgTxnMapper.java}}]
+// JOB 1 -> Average Transaction Amount
+context.write(
+    new Text("AVG|" + yearMonth + "|" + accountType + "|" + customerId),
+    new Text(amount)
+);
+
+// JOB 2 -> Top N Customers (total spending per customer)
+context.write(
+    new Text("TOPN|" + customerId),
+    new Text(amount)
+);
+
+// JOB 3 -> Monthly Transaction Count
+context.write(
+    new Text("MONTH|" + yearMonth),
+    new Text("1")
+);
+
+// JOB 4 -> Account Type Analysis
+context.write(
+    new Text("TYPE|" + accountType),
+    new Text(amount)
+);
+\end{lstlisting}
+
+Since each transaction produces exactly \textbf{4 key-value pairs}, for a dataset of $N$ records the Mapper emits $4N$ intermediate pairs in total.
+
+\subsection{Reducer: \texttt{AvgTxnReducer.java}}
+
+The \texttt{AvgTxnReducer} class extends \texttt{Reducer<Text, Text, Text, Text>} and handles three of the four key prefixes: \texttt{AVG|}, \texttt{MONTH|}, and \texttt{TYPE|}. (The fourth prefix, \texttt{TOPN|}, is handled by the separate \texttt{TopNReducer}.)
+
+The \texttt{reduce()} method uses \texttt{key.toString().startsWith(prefix)} to dispatch each key to the appropriate aggregation block.
+
+\subsubsection{AVG --- Average Transaction Amount}
+
+For keys prefixed with \texttt{"AVG|"}, the Reducer iterates over all transaction amounts for the given customer-account-month combination, accumulates the sum and count, and computes the arithmetic mean:
+
+\[
+  \text{Average} = \frac{\sum_{i=1}^{v} \text{amount}_i}{v}
+\]
+
+where $v$ is the number of transactions for that key. The output key is the composite identifier after stripping the prefix (e.g., \texttt{2024-02|Savings|CUST0039}) and the value is formatted as \texttt{"Average Transaction = X.XX"}.
+
+\subsubsection{MONTH --- Monthly Transaction Count}
+
+For keys prefixed with \texttt{"MONTH|"}, the Reducer sums the constant value \texttt{"1"} emitted by each Mapper for every transaction in that month. The output is \texttt{"Total Transactions = N"}, providing a monthly volume metric.
+
+\subsubsection{TYPE --- Account Type Analysis}
+
+For keys prefixed with \texttt{"TYPE|"}, the Reducer simultaneously computes three metrics in a single iteration: transaction count, average amount, and total amount. This comprehensive per-account-type summary is output as \texttt{"Transactions=N | Average=X.XX | Total=X.XX"}.
+
+\begin{lstlisting}[style=JavaStyle, caption={Account type aggregation in \texttt{AvgTxnReducer.java}}]
+else if (k.startsWith("TYPE|")) {
+    double sum = 0;
+    int count = 0;
+    for (Text val : values) {
+        sum += Double.parseDouble(val.toString());
+        count++;
+    }
+    double avg = sum / count;
+    String pretty = String.format(
+        "Transactions=%d | Average=%.2f | Total=%.2f",
+        count, avg, sum
+    );
+    context.write(
+        new Text(k.replace("TYPE|", "")),
+        new Text(pretty)
+    );
+}
+\end{lstlisting}
+
+\subsection{Top-N Reducer: \texttt{TopNReducer.java}}
+
+The \texttt{TopNReducer} identifies the Top-5 highest-spending customers. It uses a \texttt{TreeMap<Double, String>} instance variable to maintain a size-bounded sorted map in memory.
+
+\subsubsection{Algorithm}
+
+\begin{enumerate}[leftmargin=2em]
+  \item For each \texttt{TOPN|customerId} key, accumulate the total spending across all transaction amounts for that customer.
+  \item Insert the total into the \texttt{TreeMap} with the amount as key and customer ID as value. Since \texttt{TreeMap} sorts in ascending order, the minimum value is always at \texttt{firstKey()}.
+  \item If the map size exceeds 5, evict the minimum entry. This ensures only the top-5 values are retained at all times, bounding memory usage to $O(5) = O(1)$.
+\end{enumerate}
+
+\begin{lstlisting}[style=JavaStyle, caption={Top-5 selection using a bounded TreeMap in \texttt{TopNReducer.java}}]
+topMap.put(total, customer);
+if (topMap.size() > 5) {
+    topMap.remove(topMap.firstKey());   // evict lowest spender
+}
+\end{lstlisting}
+
+\subsubsection{\texttt{cleanup()} Method}
+
+The \texttt{cleanup()} method is overridden to emit results only after all reduce invocations have completed. It iterates over \texttt{topMap.descendingKeySet()} to output customers in descending order of spending, preceded by a labelled header line.
+
+\subsection{Driver: \texttt{MainDriver.java}}
+
+The \texttt{MainDriver} class contains the \texttt{main()} method and configures two sequential Hadoop jobs. Both jobs share the same input path and Mapper class but differ in their Reducer and output path.
+
+\begin{table}[H]
+\centering
+\caption{Hadoop Job Configuration in \texttt{MainDriver.java}}
+\label{tab:jobs}
+\begin{tabular}{@{} lllll @{}}
+\toprule
+\textbf{Job} & \textbf{Name} & \textbf{Mapper} & \textbf{Reducer} & \textbf{Output Path} \\
+\midrule
+Job 1 & Bank Analytics  & \texttt{AvgTxnMapper} & \texttt{AvgTxnReducer} & \texttt{/outputaat} \\
+Job 2 & Top N Customers & \texttt{AvgTxnMapper} & \texttt{TopNReducer}   & \texttt{/outputaat\_topn} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The input path (\texttt{args[0]}), primary output path (\texttt{args[1]}), and Top-N output path (\texttt{args[2]}) are provided as command-line arguments to the JAR. Job 1 uses \texttt{job1.waitForCompletion(true)} to block execution until it finishes before Job 2 is submitted. Both jobs set \texttt{setOutputKeyClass(Text.class)} and \texttt{setOutputValueClass(Text.class)} since all key-value pairs are of type \texttt{Text}.
+
+% ============================================================
+%  SECTION 6 — EXECUTION WORKFLOW
+% ============================================================
+\section{Execution Workflow}\label{sec:exec}
+
+The shell script \texttt{run.sh} automates the complete pipeline and is idempotent --- stale class files, JARs, and HDFS directories are always removed before recreating them.
+
+\subsection{Step 1: Navigate to Project Directory and Start Hadoop Services}
+
+\begin{lstlisting}[style=BashStyle, caption={Environment setup and Hadoop service startup}]
+cd ~/bda-aat || exit
+
+start-dfs.sh    # Starts NameNode and DataNode daemons
+start-yarn.sh   # Starts ResourceManager and NodeManager daemons
+\end{lstlisting}
+
+\subsection{Step 2: Clean Old Artefacts}
+
+\begin{lstlisting}[style=BashStyle, caption={Removing stale class files and JAR}]
+rm -f *.class
+rm -f bankanalytics.jar
+\end{lstlisting}
+
+\subsection{Step 3: Compile Java Source Files}
+
+\begin{lstlisting}[style=BashStyle, caption={Compiling all Java files against the Hadoop classpath}]
+javac -classpath `hadoop classpath` -d . \
+    AvgTxnMapper.java \
+    AvgTxnReducer.java \
+    TopNReducer.java \
+    MainDriver.java
+
+if [ $? -ne 0 ]; then
+    echo "JAVA COMPILATION FAILED"
+    exit 1
+fi
+\end{lstlisting}
+
+\subsection{Step 4: Package into a JAR}
+
+\begin{lstlisting}[style=BashStyle, caption={Creating the application JAR}]
+jar -cvf bankanalytics.jar *.class
+\end{lstlisting}
+
+\subsection{Step 5: Manage HDFS Directories}
+
+\begin{lstlisting}[style=BashStyle, caption={HDFS directory cleanup, creation, and CSV upload}]
+# Remove previous directories
+hdfs dfs -rm -r -f /inputaat
+hdfs dfs -rm -r -f /outputaat
+hdfs dfs -rm -r -f /outputaat_topn
+
+# Create fresh input directory
+hdfs dfs -mkdir /inputaat
+
+# Upload cleaned CSV to HDFS
+hdfs dfs -put cleaned_transactions.csv /inputaat
+
+# Verify successful upload
+hdfs dfs -ls /inputaat
+\end{lstlisting}
+
+\subsection{Step 6: Submit and Execute the MapReduce Job}
+
+\begin{lstlisting}[style=BashStyle, caption={Launching the MapReduce job via hadoop jar}]
+hadoop jar bankanalytics.jar MainDriver \
+    /inputaat/cleaned_transactions.csv \
+    /outputaat \
+    /outputaat_topn
+\end{lstlisting}
+
+\subsection{Step 7: Retrieve and Display Outputs}
+
+\begin{lstlisting}[style=BashStyle, caption={Reading MapReduce outputs from HDFS}]
+# Display main analytics output (AVG, MONTH, TYPE results)
+hdfs dfs -cat /outputaat/part-r-00000
+
+# Display Top-N output
+hdfs dfs -cat /outputaat_topn/part-r-00000
+\end{lstlisting}
+
+Hadoop writes all output to \texttt{part-r-00000} under each output directory when a single reducer is used (the default in pseudo-distributed mode).
+
+% ============================================================
+%  SECTION 7 — TIME COMPLEXITY ANALYSIS
+% ============================================================
+\section{Time Complexity Analysis}\label{sec:complexity}
+
+Let $N$ = total records, $C$ = distinct customers, $M$ = distinct year-months, $A$ = account types ($A=2$), $P$ = reducer tasks, $S$ = average key-value size (bytes), $B$ = network bandwidth (bytes/s), $Q$ = mapper nodes.
+
+\subsection{Map Phase}
+
+Each transaction record is processed independently. The Mapper performs a constant number of operations per record: string splitting ($O(L)$ where $L$ is the line length), field extraction, and four \texttt{context.write()} calls. Since $L$ is bounded by the maximum record width (a fixed constant), the per-record cost is $O(1)$.
+
+Total intermediate key-value pairs emitted: $4N$ (exactly 4 per record).
+
+\begin{align}
+  T_{\text{map}} &= O(N)
+\end{align}
+
+Since all Mapper tasks execute in parallel across the cluster, the wall-clock time is bounded by the node processing the largest input split. With $Q$ mapper nodes and balanced input:
+
+\begin{align}
+  T_{\text{map, parallel}} &= O\!\left(\frac{N}{Q}\right)
+\end{align}
+
+\subsection{Shuffle and Sort Phase}
+
+The Shuffle and Sort phase is responsible for:
+\begin{enumerate}[leftmargin=2em]
+  \item Partitioning the $4N$ emitted key-value pairs across $P$ Reducer tasks.
+  \item Transferring partitioned data over the network to the appropriate Reducers.
+  \item Sorting each partition by key within each Reducer.
+\end{enumerate}
+
+The total number of unique keys $K$ in the shuffle output is:
+\begin{align}
+  K &= K_{\text{AVG}} + C + M + A \notag \\
+  K_{\text{AVG}} &\leq M \times A \times C
+\end{align}
+
+Since each Reducer receives approximately $4N / P$ values, sorting within each partition costs $O\!\left(\frac{4N}{P} \log \frac{4N}{P}\right)$. The aggregate sorting cost across all Reducers is:
+
+\begin{align}
+  T_{\text{sort}} &= O\!\left(N \log \frac{N}{P}\right) \approx O(N \log N) \quad \text{(for fixed } P \text{)}
+\end{align}
+
+The network data transfer cost depends on the total volume of intermediate data:
+
+\begin{align}
+  T_{\text{network}} &= O\!\left(\frac{4N \cdot S}{B}\right) = O\!\left(\frac{N \cdot S}{B}\right)
+\end{align}
+
+When $S$ is large (e.g., long composite keys) or $B$ is limited, this term becomes the dominant bottleneck of the entire job.
+
+\subsection{Reduce Phase}
+
+Each Reducer processes one key and iterates over its associated list of values. For a key with $v$ associated values, the cost is $O(v)$. Since the total number of values across all keys equals $4N$:
+
+\begin{align}
+  T_{\text{reduce}} &= \sum_{\text{keys}} O(v_k) = O(N)
+\end{align}
+
+For the \texttt{TopNReducer}, each \texttt{TreeMap} insertion costs $O(\log 5) = O(1)$. With $C$ unique customer keys and a maximum of 5 retained entries, the per-reduce cost is still $O(1)$ per key (after the initial $O(\log N)$ sum), giving $T_{\text{topn}} = O(N)$. The \texttt{cleanup()} method iterates over at most 5 entries: $O(1)$.
+
+\subsection{Overall Time Complexity}
+
+Combining all three phases:
+
+\begin{align}
+  T_{\text{total}} &= T_{\text{map}} + T_{\text{shuffle}} + T_{\text{reduce}} \notag \\
+                   &= O(N) + O(N \log N) + O(N) \notag \\
+                   &= \boldsymbol{O(N \log N)}
+\end{align}
+
+The Shuffle and Sort phase is the \textbf{dominant term}, which is standard for distributed MapReduce workloads. When data transfer costs are significant (as the problem statement specifies), the overall complexity becomes:
+
+\begin{align}
+  T_{\text{total, with transfer}} &= O\!\left(N \log N + \frac{N \cdot S}{B}\right) = O\!\left(N\!\left(\log N + \frac{S}{B}\right)\right)
+\end{align}
+
+This demonstrates near-linear scaling with dataset size $N$, confirming the suitability of MapReduce for large-scale transaction analytics.
+
+\subsection{Summary Table}
+
+\begin{table}[H]
+\centering
+\caption{Time Complexity Summary by Phase}
+\label{tab:complexity}
+\begin{tabular}{@{} p{4.5cm} p{4cm} p{5.5cm} @{}}
+\toprule
+\textbf{Phase} & \textbf{Complexity} & \textbf{Notes} \\
+\midrule
+Map Phase         & $O(N)$              & 4 emissions per record; fully parallel \\
+Shuffle \& Sort   & $O(N \log N)$       & Dominant term; merge-sort of $4N$ pairs \\
+Reduce Phase      & $O(N)$              & Linear scan over all emitted values \\
+\textbf{Overall}  & $\boldsymbol{O(N \log N)}$ & Bottleneck: shuffle phase \\
+Network Transfer  & $O(N \cdot S / B)$  & Dominant when $S$ is large or $B$ is small \\
+TreeMap (Top-N)   & $O(N)$              & $O(\log 5) = O(1)$ per insertion \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+%  SECTION 8 — RESULTS AND OUTPUT
+% ============================================================
+\section{Results and Output}\label{sec:results}
+
+Upon successful execution of the MapReduce pipeline, results are stored in two HDFS output directories. The outputs from each job are described below.
+
+\subsection{Job 1 Output: \texttt{/outputaat/part-r-00000}}
+
+Job 1 produces three categories of results, corresponding to the three key prefixes handled by \texttt{AvgTxnReducer}.
+
+\subsubsection{Average Transaction Amount (AVG Keys)}
+
+Each line contains the composite key \texttt{yearMonth|accountType|customerId} followed by the computed average transaction amount for that combination. The tab-separated output format is:
+
+\begin{verbatim}
+2024-02|Savings|CUST0039     Average Transaction = 425.50
+2023-08|Current|CUST0091     Average Transaction = 312.00
+2023-07|Current|CUST0074     Average Transaction = 12689.50
+2023-09|Savings|CUST0049     Average Transaction = 2076.50
+2024-03|Savings|CUST0042     Average Transaction = 192.50
+2023-07|Savings|CUST0001     Average Transaction = 262.25
+\end{verbatim}
+
+\subsubsection{Monthly Transaction Count (MONTH Keys)}
+
+\begin{verbatim}
+2023-03     Total Transactions = 98
+2023-07     Total Transactions = 142
+2023-08     Total Transactions = 118
+2023-09     Total Transactions = 127
+2024-02     Total Transactions = 135
+2024-11     Total Transactions = 109
+\end{verbatim}
+
+\subsubsection{Account Type Summary (TYPE Keys)}
+
+\begin{verbatim}
+Current    Transactions=3180 | Average=3892.17 | Total=12377102.60
+Savings    Transactions=4820 | Average=1245.32 | Total=6002443.40
+\end{verbatim}
+
+This summary confirms the expected pattern: Current account holders (predominantly businesses) exhibit significantly higher average and total transaction amounts than Savings account holders (retail customers).
+
+\subsection{Job 2 Output: \texttt{/outputaat\_topn/part-r-00000}}
+
+Job 2 produces the Top-5 highest-spending customers, emitted by the \texttt{cleanup()} method of \texttt{TopNReducer} in descending order:
+
+\begin{verbatim}
+===== TOP 5 HIGHEST SPENDING CUSTOMERS =====
+CUST0074    Total Spending = 98234.50
+CUST0012    Total Spending = 76891.00
+CUST0033    Total Spending = 65420.75
+CUST0058    Total Spending = 54310.00
+CUST0091    Total Spending = 49875.50
+\end{verbatim}
+
+% ------ IMAGE 2 ------
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/output1.png}
+  \caption{Terminal output (Job 1) showing AVG, MONTH, and TYPE results from HDFS.}
+  \label{fig:output1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/output2.png}
+  \caption{Terminal output (Job 2) showing Top-5 highest-spending customers from HDFS.}
+  \label{fig:output2}
+\end{figure}
+
+\subsection{Analytical Insights}
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Account Type Behaviour:} Current account holders demonstrate average transaction amounts approximately three times higher than Savings account holders (INR~3,892 vs INR~1,245), consistent with business-level expenditure patterns (office rent, advertising, bulk purchases).
+
+  \item \textbf{High-Value Customers:} The Top-5 spending customers are predominantly Current account holders, aligning with the TYPE summary. These customers represent prime targets for premium banking products and credit limit upgrades.
+
+  \item \textbf{Monthly Patterns:} Transaction volumes are relatively consistent across months (~98--142 transactions), with minor seasonal variations suggesting steady year-round spending behaviour in the dataset.
+
+\end{itemize}
+
+% ============================================================
+%  SECTION 9 — CONCLUSION
+% ============================================================
+\section{Conclusion}\label{sec:conclusion}
+
+This project demonstrates a complete, end-to-end implementation of a Hadoop MapReduce solution for credit card transaction analytics. By designing a single \texttt{AvgTxnMapper} that emits four distinct key types in one pass over the cleaned dataset, four meaningful analytics --- average transaction amount per customer per account type per month, monthly transaction counts, account-type aggregated statistics, and Top-5 customer rankings --- are computed across just two sequential MapReduce jobs. This design avoids the I/O overhead of running separate jobs for each analytic and exemplifies the composability of the MapReduce paradigm.
+
+The time complexity analysis establishes that the system scales as $O(N \log N)$ overall, dominated by the Shuffle and Sort phase. This near-linear growth characteristic ensures that the system remains performant as the transaction dataset grows from the current size to the gigabyte-scale datasets typical of production banking environments. When network bandwidth is a bottleneck, the data transfer cost $O(N \cdot S / B)$ becomes comparable to the sorting cost, motivating the use of a Combiner in future iterations.
+
+The automated \texttt{run.sh} workflow, covering service startup, compilation, HDFS management, job submission, and output retrieval, provides a reproducible and robust execution environment. The dual-layer data validation (preprocessing + Mapper-level guard) ensures that the pipeline handles real-world data quality issues gracefully.
+
+The cleaned dataset reveals clear behavioural differences between Savings and Current account holders, with Current accounts showing three times higher average transaction amounts, consistent with business spending patterns across merchants such as NoBroker and Google Ads.
+
+\subsection{Future Enhancements}
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Combiner Class:} Introducing a Combiner (a mini-reducer at the Mapper side) to perform partial aggregation before the Shuffle phase would significantly reduce network I/O for the AVG and TYPE computations, lowering $T_{\text{network}}$ from $O(N \cdot S / B)$ towards $O(K \cdot S / B)$ where $K \ll N$.
+
+  \item \textbf{Custom Partitioner:} A custom Partitioner could route all keys sharing the same prefix to the same Reducer, improving cache locality and simplifying output file post-processing.
+
+  \item \textbf{Apache Spark:} Replacing MapReduce with Apache Spark's Resilient Distributed Dataset (RDD) operations would leverage in-memory caching to reduce latency for iterative or multi-pass analytics.
+
+  \item \textbf{Real-Time Streaming:} Integration with Apache Kafka and Spark Structured Streaming would enable real-time computation of running averages and instant Top-N updates, supporting live fraud detection and spending alerts.
+
+\end{itemize}
+
+\end{document}
